@@ -1105,3 +1105,28 @@ button, input, select, textarea { font-family: var(--font); }
 .gbadge__label, .gbadge__score { font-family: var(--font); font-size: 17px; }
 .chip { font-weight: 500; }
 @media (max-width: 760px) { body { font-size: 16.5px; } .press blockquote { font-size: 18px; } .announce__track span { font-size: 14px; } }
+
+/* ================= Rokkitt spacing & line-height tuning ================= */
+body { letter-spacing: .012em; line-height: 1.6; }
+p, li, td, th, label, .acc__body, .review p, .qcard p, .pr__text, .footer ul, .footer p { line-height: 1.6; }
+/* headlines: open the tracking up (Rokkitt is tight) and give lines room to breathe */
+.hero__title, .hero__title--3, .h-section, .h-center, .tile__copy h3, .offer__copy h3, .statement h2, .pr__h,
+.atelier__copy h3, .compare__copy h3, .region__copy h3, .tcard__body h3, .buybox h1, .quiz-step h3, .modal__box h3 {
+  letter-spacing: .012em !important; line-height: 1.08 !important;
+}
+.hero__title, .hero__title--3 { line-height: 1.05 !important; }
+.statement h2, .pr__h, .offer__copy h3 { line-height: 1.02 !important; letter-spacing: .015em !important; }
+.offer__copy h3 { letter-spacing: .03em !important; }
+.pr__count b, .countdown b { letter-spacing: .02em; }
+/* small UI text */
+.nav__link, .btn, .tabs button, .link-u, .chip, .pill, .zipchip { letter-spacing: .02em; }
+.btn { line-height: 1.1; }
+.eyebrow, .card__vendor, .pr__kicker, .reel-card small, .sprod small, .announce__track span, .badge { letter-spacing: .12em; }
+.badge { letter-spacing: .05em; }
+.card__title, .card__price, .pr__title, .review h4, .usp h4, .footer h4, .mega__col h4, .acc summary, .path b, .summary__row { letter-spacing: .015em; line-height: 1.35; }
+.card__meta, .dept small, .usp p, .price__note, .monthly, .path span { line-height: 1.45; }
+.press blockquote { line-height: 1.5; letter-spacing: .015em; }
+.wordmark text { letter-spacing: .02em; }
+.path span { line-height: 1.35; display: block; margin-top: 2px; }
+[data-path-note], .muted[data-path-note] { font-size: 14px !important; line-height: 1.5; }
+.opt__label a { font-size: 14px; }
