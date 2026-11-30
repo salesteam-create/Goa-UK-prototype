@@ -1261,3 +1261,5 @@ html { scrollbar-width: thin; scrollbar-color: #c9c5bd transparent; }
 ::-webkit-scrollbar-corner { background: transparent; }
 .drawer__body::-webkit-scrollbar, .spanel::-webkit-scrollbar, .modal__box::-webkit-scrollbar { width: 6px; }
 .drawer__body::-webkit-scrollbar-thumb, .spanel::-webkit-scrollbar-thumb, .modal__box::-webkit-scrollbar-thumb { border-width: 1px; background-color: #ddd9d1; }
+/* Home page review cards: same warm-grey card as the product page quotes */
+.review, .section--soft .review { background: var(--soft); padding: 22px; border-radius: 0; }
