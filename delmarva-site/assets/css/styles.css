@@ -1066,3 +1066,42 @@ img.wm { object-position: 50% 0 !important; transform-origin: 50% 0; transform: 
   .offer__copy h3, .atelier__copy h3, .compare__copy h3 { font-size: 38px; } .tile__copy h3 { font-size: 32px; }
   .buybox h1 { font-size: 32px; } .region__copy h3 { font-size: 28px; }
 }
+
+/* ================= Rokkitt site-wide ================= */
+:root { --font: "Rokkitt", "Roboto Slab", Georgia, serif; }
+body { font-size: 17px; line-height: 1.5; }
+button, input, select, textarea { font-family: var(--font); }
+.nav__link { font-size: 17px; font-weight: 500; }
+.announce, .announce__track span { font-size: 14.5px; }
+.btn { font-size: 17px; font-weight: 600; letter-spacing: .01em; }
+.btn--light { font-size: 15px; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; font-weight: 600; }
+.link-u { font-size: 16px; }
+.card__title { font-size: 17px; font-weight: 600; }
+.card__price { font-size: 16.5px; }
+.card__vendor { font-size: 12.5px; }
+.card__meta, .card__price .from { font-size: 14.5px; }
+.tabs button { font-size: 16px; }
+.dept span { font-size: 17px; font-weight: 600; } .dept small { font-size: 14px; }
+.badge { font-size: 12.5px; font-weight: 600; }
+.search input, .zipbox input, .field input, .newsletter input { font-size: 16.5px; }
+.zipchip { font-size: 15.5px; }
+.offer__copy p, .atelier__copy p, .compare__copy p, .pr__text, .tile__copy p, .tcard__body p, .feature__lead { font-size: 17px; }
+.pr__title { font-size: clamp(20px, 1.7vw, 25px); font-weight: 600; }
+.pr__pts, .atelier__list { font-size: 16px; }
+.review p, .qcard p, .press blockquote { font-size: 16.5px; }
+.review h4 { font-size: 17px; font-weight: 600; }
+.press blockquote { font-size: 20px; }
+.usp h4 { font-size: 17px; font-weight: 600; } .usp p { font-size: 15px; }
+.footer ul, .footer p { font-size: 15.5px; } .footer h4 { font-size: 17px; font-weight: 600; }
+.buybox__rating, .price__note, .monthly, .summary, .addon, .pill, .path span, .opt__label, .acc__body, .spec, .ctable { font-size: 15.5px; }
+.price__now { font-size: 30px; font-weight: 700; }
+.path b { font-size: 16.5px; } .acc summary { font-size: 17px; }
+.summary__row--total { font-size: 18px; font-weight: 700; }
+.crumbs { font-size: 14px; }
+.sprod b { font-size: 17px; } .sprod span { font-size: 16px; }
+.mega__col a { font-size: 15.5px; } .mega__col h4 { font-size: 17px; font-weight: 600; }
+.mobile-nav a { font-size: 18px; }
+.gbadge__label, .gbadge__score { font-family: var(--font); font-size: 17px; }
+.chip { font-weight: 500; }
+@media (max-width: 760px) { body { font-size: 16.5px; } .press blockquote { font-size: 18px; } .announce__track span { font-size: 14px; } }
