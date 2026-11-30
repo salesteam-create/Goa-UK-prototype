@@ -430,3 +430,44 @@
   window.addEventListener("resize", tick);
   tick();
 })();
+
+/* ---------- Four promises: pinned scroll story ---------- */
+(function () {
+  const sec = document.querySelector(".promises");
+  if (!sec) return;
+  const items = Array.from(sec.querySelectorAll(".pr__item"));
+  const imgs = Array.from(sec.querySelectorAll(".pr__img"));
+  const now = sec.querySelector("[data-pr-now]");
+  const bar = sec.querySelector("[data-pr-bar]");
+  const desk = matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
+  let cur = -1;
+  const set = (k) => {
+    if (k === cur) return; cur = k;
+    items.forEach((it, n) => { it.classList.toggle("is-on", n === k); it.querySelector(".pr__head").setAttribute("aria-expanded", n === k); });
+    imgs.forEach((im, n) => { im.classList.toggle("is-on", n === k); im.classList.toggle("is-past", n < k); });
+    if (now) now.textContent = "0" + (k + 1);
+  };
+  const tick = () => {
+    if (!desk.matches) return;
+    const r = sec.getBoundingClientRect();
+    const span = Math.max(1, sec.offsetHeight - innerHeight);
+    const p = Math.min(.9999, Math.max(0, -r.top / span));
+    set(Math.floor(p * items.length));
+    if (bar) bar.style.width = (p * 100) + "%";
+  };
+  items.forEach((it, k) => it.querySelector(".pr__head").addEventListener("click", () => {
+    if (!desk.matches) return;
+    const span = sec.offsetHeight - innerHeight;
+    window.scrollTo({ top: sec.getBoundingClientRect().top + scrollY + span * (k + .5) / items.length, behavior: "smooth" });
+  }));
+  window.addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true });
+  window.addEventListener("resize", tick);
+  set(0); tick();
+  /* phones: reveal cards one by one as they enter the screen */
+  if (!desk.matches) {
+    items.forEach((it) => it.classList.add("reveal"));
+    const reveal = () => items.forEach((it) => { if (!it.classList.contains("is-shown") && it.getBoundingClientRect().top < innerHeight * 0.88) it.classList.add("is-shown"); });
+    window.addEventListener("scroll", () => requestAnimationFrame(reveal), { passive: true });
+    reveal();
+  }
+})();
