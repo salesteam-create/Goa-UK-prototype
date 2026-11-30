@@ -1037,3 +1037,32 @@ img.wm { object-position: 50% 0 !important; transform-origin: 50% 0; transform: 
   .pr__item .pr__body { padding: 0 18px 20px !important; }
   .pr__item .pr__kicker, .pr__item .pr__text, .pr__item .pr__pts { animation: none !important; }
 }
+
+/* ================= Display font: Rokkitt (condensed slab) for headlines ================= */
+:root { --display: "Rokkitt", "Roboto Slab", Georgia, serif; }
+.hero__title, .h-section, .h-center, .tile__copy h3, .offer__copy h3, .statement h2, .pr__h, .atelier__copy h3,
+.compare__copy h3, .region__copy h3, .tcard__body h3, .buybox h1, .quiz-step h3, .modal__box h3, .feature h2, .mega__promo p, .wordmark text {
+  font-family: var(--display); font-weight: 800; letter-spacing: -.005em;
+}
+.hero__title { font-size: clamp(42px, 5.2vw, 80px); line-height: .98; }
+.hero__title--3 { font-size: clamp(40px, 4.6vw, 70px); }
+.h-section { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; }
+.h-center { font-size: clamp(28px, 2.4vw, 36px); }
+.offer__copy h3 { font-size: clamp(44px, 4.6vw, 70px); text-transform: uppercase; line-height: .95; }
+.offer__copy h3 { color: var(--brand); }
+.statement h2 { font-size: clamp(56px, 8vw, 124px); line-height: .95; }
+.pr__h { font-size: clamp(44px, 4.6vw, 72px); line-height: .96; }
+.atelier__copy h3, .compare__copy h3 { font-size: clamp(40px, 4.2vw, 62px); line-height: .98; }
+.tile__copy h3 { font-size: clamp(30px, 3.2vw, 48px); line-height: 1; }
+.region__copy h3 { font-size: clamp(30px, 2.8vw, 44px); }
+.tcard__body h3 { font-size: 30px; }
+.buybox h1 { font-size: clamp(32px, 2.6vw, 42px); line-height: 1.02; }
+.countdown b { font-family: var(--display); font-weight: 800; font-size: 34px; }
+.pr__count b { font-family: var(--display); font-weight: 800; }
+.wordmark text { font-weight: 800; }
+@media (max-width: 760px) {
+  .hero__title, .hero__title--3 { font-size: clamp(38px, 11vw, 48px); }
+  .h-section { font-size: 32px; } .pr__h { font-size: 42px; } .statement h2 { font-size: 52px; }
+  .offer__copy h3, .atelier__copy h3, .compare__copy h3 { font-size: 38px; } .tile__copy h3 { font-size: 32px; }
+  .buybox h1 { font-size: 32px; } .region__copy h3 { font-size: 28px; }
+}
