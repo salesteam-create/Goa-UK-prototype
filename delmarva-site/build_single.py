@@ -40,6 +40,12 @@ html = re.sub(r'\s(data-hi|data-wm)="[^"]*"', "", html)
 
 # ---- collect + embed images once
 paths = set(re.findall(r"assets/img/[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp)", html + js))
+# videos: embed as data URI directly in the markup
+for vp in set(re.findall(r'src="(assets/video/[^"]+\.mp4)"', html)):
+    data = "data:video/mp4;base64," + base64.b64encode((HERE / vp).read_bytes()).decode()
+    html = html.replace(f'src="{vp}"', f'src="{data}"')
+html = re.sub(r'poster="(assets/img/[^"]+)"', r'data-poster-k="\1"', html)
+paths |= set(re.findall(r'data-poster-k="(assets/img/[^"]+)"', html))
 paths |= {f"assets/img/gallery/g{n:02d}.jpg" for n in range(1, 61) if f"g{n:02d}" in js}
 IMG = {}
 def encode(p):
@@ -70,6 +76,7 @@ router = r"""
 /* Resolve embedded images, then wire the two views together. */
 (function () {
   document.querySelectorAll("[data-k]").forEach(function (el) { var v = __IMG[el.getAttribute("data-k")]; if (v) el.src = v; });
+  document.querySelectorAll("[data-poster-k]").forEach(function (el) { var v = __IMG[el.getAttribute("data-poster-k")]; if (v) el.setAttribute("poster", v); });
   document.querySelectorAll("[data-img-k]").forEach(function (el) { var v = __IMG[el.getAttribute("data-img-k")]; if (v) el.setAttribute("data-img", v); });
   document.querySelectorAll("[data-logo-k]").forEach(function (el) { var v = __IMG[el.getAttribute("data-logo-k")]; if (v) el.setAttribute("data-logo", v); });
   var views = { home: document.querySelector('[data-view="home"]'), product: document.querySelector('[data-view="product"]') };

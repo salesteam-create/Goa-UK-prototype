@@ -511,3 +511,15 @@
     const s = document.querySelector(".scrim"); s && s.classList.remove("is-on");
   });
 })();
+
+/* ---------- Hero video: play only while its slide is showing ---------- */
+(function () {
+  const vids = Array.from(document.querySelectorAll(".hero__slide video"));
+  if (!vids.length) return;
+  const sync = () => vids.forEach((v) => {
+    const on = v.closest(".hero__slide").getAttribute("aria-hidden") === "false";
+    if (on) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+  });
+  new MutationObserver(sync).observe(document.querySelector(".hero__track"), { attributes: true, subtree: true, attributeFilter: ["aria-hidden"] });
+  sync();
+})();
