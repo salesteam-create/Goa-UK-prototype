@@ -471,3 +471,27 @@
     reveal();
   }
 })();
+
+/* ---------- Hotspots: keep the info card inside the image ---------- */
+(function () {
+  const wrap = document.querySelector(".hotspots");
+  if (!wrap) return;
+  const place = (spot) => {
+    const card = spot.querySelector(".spot__card");
+    if (!card) return;
+    card.style.setProperty("--dx", "0px");
+    spot.classList.remove("is-below");
+    const W = wrap.getBoundingClientRect(); const pad = 10;
+    let c = card.getBoundingClientRect();
+    if (c.top < W.top + pad) { spot.classList.add("is-below"); c = card.getBoundingClientRect(); }
+    let dx = 0;
+    if (c.left < W.left + pad) dx = W.left + pad - c.left;
+    else if (c.right > W.right - pad) dx = W.right - pad - c.right;
+    card.style.setProperty("--dx", dx + "px");
+  };
+  wrap.querySelectorAll(".spot").forEach((s) => {
+    s.addEventListener("mouseenter", () => place(s));
+    s.querySelector(".spot__dot").addEventListener("click", () => requestAnimationFrame(() => place(s)));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".spot")) wrap.querySelectorAll(".spot.is-open").forEach((x) => x.classList.remove("is-open")); });
+})();

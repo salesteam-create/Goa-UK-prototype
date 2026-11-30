@@ -1223,3 +1223,9 @@ p, li, td, th, label, .acc__body, .review p, .qcard p, .pr__text, .footer ul, .f
 .ba--card { width: 100%; max-width: 100%; }
 .ba--card img { max-width: none; }
 @media (max-width: 760px) { .res__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hotspot cards stay inside the picture */
+.spot__card { --dx: 0px; transform: translateX(calc(-50% + var(--dx))) translateY(6px); max-width: min(230px, 70vw); }
+.spot:hover .spot__card, .spot.is-open .spot__card { transform: translateX(calc(-50% + var(--dx))); }
+.spot.is-below .spot__card { bottom: auto; top: 36px; }
+@media (max-width: 760px) { .spot__card { width: 200px; font-size: 13.5px; padding: 10px 12px; } .hotspots > img { aspect-ratio: 4/3.2; } }

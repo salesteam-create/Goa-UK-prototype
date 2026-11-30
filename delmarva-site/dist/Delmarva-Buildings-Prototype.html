@@ -1236,6 +1236,12 @@ p, li, td, th, label, .acc__body, .review p, .qcard p, .pr__text, .footer ul, .f
 .ba--card img { max-width: none; }
 @media (max-width: 760px) { .res__grid { grid-template-columns: minmax(0, 1fr); } }
 
+/* Hotspot cards stay inside the picture */
+.spot__card { --dx: 0px; transform: translateX(calc(-50% + var(--dx))) translateY(6px); max-width: min(230px, 70vw); }
+.spot:hover .spot__card, .spot.is-open .spot__card { transform: translateX(calc(-50% + var(--dx))); }
+.spot.is-below .spot__card { bottom: auto; top: 36px; }
+@media (max-width: 760px) { .spot__card { width: 200px; font-size: 13.5px; padding: 10px 12px; } .hotspots > img { aspect-ratio: 4/3.2; } }
+
 html { scroll-behavior: auto; }
 </style>
 </head>
@@ -2696,6 +2702,30 @@ html { scroll-behavior: auto; }
     window.addEventListener("scroll", () => requestAnimationFrame(reveal), { passive: true });
     reveal();
   }
+})();
+
+/* ---------- Hotspots: keep the info card inside the image ---------- */
+(function () {
+  const wrap = document.querySelector(".hotspots");
+  if (!wrap) return;
+  const place = (spot) => {
+    const card = spot.querySelector(".spot__card");
+    if (!card) return;
+    card.style.setProperty("--dx", "0px");
+    spot.classList.remove("is-below");
+    const W = wrap.getBoundingClientRect(); const pad = 10;
+    let c = card.getBoundingClientRect();
+    if (c.top < W.top + pad) { spot.classList.add("is-below"); c = card.getBoundingClientRect(); }
+    let dx = 0;
+    if (c.left < W.left + pad) dx = W.left + pad - c.left;
+    else if (c.right > W.right - pad) dx = W.right - pad - c.right;
+    card.style.setProperty("--dx", dx + "px");
+  };
+  wrap.querySelectorAll(".spot").forEach((s) => {
+    s.addEventListener("mouseenter", () => place(s));
+    s.querySelector(".spot__dot").addEventListener("click", () => requestAnimationFrame(() => place(s)));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".spot")) wrap.querySelectorAll(".spot.is-open").forEach((x) => x.classList.remove("is-open")); });
 })();
 
 </script>
