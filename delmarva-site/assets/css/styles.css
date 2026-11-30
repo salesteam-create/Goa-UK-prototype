@@ -1229,3 +1229,22 @@ p, li, td, th, label, .acc__body, .review p, .qcard p, .pr__text, .footer ul, .f
 .spot:hover .spot__card, .spot.is-open .spot__card { transform: translateX(calc(-50% + var(--dx))); }
 .spot.is-below .spot__card { bottom: auto; top: 36px; }
 @media (max-width: 760px) { .spot__card { width: 200px; font-size: 13.5px; padding: 10px 12px; } .hotspots > img { aspect-ratio: 4/3.2; } }
+
+/* Side menu accordions */
+.mnav__group { border-bottom: 1px solid var(--line); }
+.mnav__toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; margin: 0 -12px; width: calc(100% + 24px);
+  border-radius: 6px; font-size: 18px; text-align: left; position: relative; transition: background .2s, padding .2s; }
+.mnav__toggle::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--brand); transform: scaleY(0); transition: transform .2s; }
+.mnav__toggle:hover, .mnav__toggle:focus-visible, .mnav__toggle[aria-expanded="true"] { background: var(--soft); padding-left: 20px; }
+.mnav__toggle:hover::before, .mnav__toggle[aria-expanded="true"]::before { transform: scaleY(1); }
+.mnav__toggle .icon { transition: transform .25s; }
+.mnav__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.mnav__sub { padding: 4px 0 10px 20px; }
+.mnav__sub:not([hidden]) { animation: mnavIn .25s ease; }
+@keyframes mnavIn { from { opacity: 0; transform: translateY(-4px); } }
+.mobile-nav .mnav__sub a { border: 0; padding: 10px 12px; font-size: 16px; color: var(--ink-2); }
+.mobile-nav .mnav__sub a:hover { color: var(--ink); }
+.mnav__toggle { margin: 0 -12px; width: calc(100% + 24px); padding: 14px 12px; }
+.mnav__group { margin: 0; }
+.mobile-nav > a { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+.mobile-nav .mnav__sub a { margin: 0; }

@@ -495,3 +495,19 @@
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".spot")) wrap.querySelectorAll(".spot.is-open").forEach((x) => x.classList.remove("is-open")); });
 })();
+
+/* ---------- Side menu: accordion groups + close on navigate ---------- */
+(function () {
+  const nav = document.querySelector(".mobile-nav");
+  if (!nav) return;
+  nav.querySelectorAll(".mnav__toggle").forEach((b) => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    nav.querySelectorAll(".mnav__toggle").forEach((x) => { x.setAttribute("aria-expanded", "false"); document.getElementById(x.getAttribute("aria-controls")).hidden = true; });
+    if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById(b.getAttribute("aria-controls")).hidden = false; }
+  }));
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a || a.getAttribute("href") === "#") return;
+    const d = document.getElementById("menu-drawer"); d && d.classList.remove("is-open");
+    const s = document.querySelector(".scrim"); s && s.classList.remove("is-on");
+  });
+})();

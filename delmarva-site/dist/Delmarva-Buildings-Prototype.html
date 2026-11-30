@@ -1242,6 +1242,25 @@ p, li, td, th, label, .acc__body, .review p, .qcard p, .pr__text, .footer ul, .f
 .spot.is-below .spot__card { bottom: auto; top: 36px; }
 @media (max-width: 760px) { .spot__card { width: 200px; font-size: 13.5px; padding: 10px 12px; } .hotspots > img { aspect-ratio: 4/3.2; } }
 
+/* Side menu accordions */
+.mnav__group { border-bottom: 1px solid var(--line); }
+.mnav__toggle { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 12px; margin: 0 -12px; width: calc(100% + 24px);
+  border-radius: 6px; font-size: 18px; text-align: left; position: relative; transition: background .2s, padding .2s; }
+.mnav__toggle::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--brand); transform: scaleY(0); transition: transform .2s; }
+.mnav__toggle:hover, .mnav__toggle:focus-visible, .mnav__toggle[aria-expanded="true"] { background: var(--soft); padding-left: 20px; }
+.mnav__toggle:hover::before, .mnav__toggle[aria-expanded="true"]::before { transform: scaleY(1); }
+.mnav__toggle .icon { transition: transform .25s; }
+.mnav__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.mnav__sub { padding: 4px 0 10px 20px; }
+.mnav__sub:not([hidden]) { animation: mnavIn .25s ease; }
+@keyframes mnavIn { from { opacity: 0; transform: translateY(-4px); } }
+.mobile-nav .mnav__sub a { border: 0; padding: 10px 12px; font-size: 16px; color: var(--ink-2); }
+.mobile-nav .mnav__sub a:hover { color: var(--ink); }
+.mnav__toggle { margin: 0 -12px; width: calc(100% + 24px); padding: 14px 12px; }
+.mnav__group { margin: 0; }
+.mobile-nav > a { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+.mobile-nav .mnav__sub a { margin: 0; }
+
 html { scroll-behavior: auto; }
 </style>
 </head>
@@ -1427,9 +1446,9 @@ html { scroll-behavior: auto; }
 <aside class="drawer drawer--left" id="menu-drawer" aria-label="Menu">
   <div class="drawer__head"><img src="data:," data-k="assets/img/logo-delmarva.png" alt="Delmarva Buildings" style="height:36px"><button class="iconbtn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div>
   <div class="drawer__body mobile-nav">
-    <a href="#buildings">Buildings <svg class="icon"><use href="#i-right"/></svg></a>
-    <a href="#barndos">Barndo Homes <svg class="icon"><use href="#i-right"/></svg></a>
-    <a href="#kits">Kits &amp; Materials <svg class="icon"><use href="#i-right"/></svg></a>
+    <div class="mnav__group"><button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-0">Buildings<svg class="icon"><use href="#i-down"/></svg></button><div class="mnav__sub" id="mnav-0" hidden><a href="#product">Garages</a><a href="#product">Workshops</a><a href="#buildings">Farm &amp; Ag</a><a href="#buildings">Equestrian</a><a href="#buildings">Commercial</a><a href="#popular">All sizes &amp; prices</a></div></div>
+    <div class="mnav__group"><button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-1">Barndo Homes<svg class="icon"><use href="#i-down"/></svg></button><div class="mnav__sub" id="mnav-1" hidden><a href="#barndos">The Bohemia · $129K</a><a href="#barndos">The Tuckahoe · $199K</a><a href="#barndos">The Choptank · $296K</a><a href="#barndos">The Sassafras · $439K</a><a href="#barndos">The Chester · $625K</a><a href="#barndos">Compare all 8 models</a></div></div>
+    <div class="mnav__group"><button class="mnav__toggle" type="button" aria-expanded="false" aria-controls="mnav-2">Kits &amp; Materials<svg class="icon"><use href="#i-down"/></svg></button><div class="mnav__sub" id="mnav-2" hidden><a href="#product">Garage kits</a><a href="#product">Workshop kits</a><a href="#">Steel &amp; trim</a><a href="#">Doors &amp; windows</a><a href="#">Posts, trusses &amp; insulation</a></div></div>
     <a href="#design">3D Designer</a>
     <a href="#projects">Projects</a>
     <a href="#financing">Financing</a>
@@ -2714,6 +2733,22 @@ html { scroll-behavior: auto; }
     s.querySelector(".spot__dot").addEventListener("click", () => requestAnimationFrame(() => place(s)));
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".spot")) wrap.querySelectorAll(".spot.is-open").forEach((x) => x.classList.remove("is-open")); });
+})();
+
+/* ---------- Side menu: accordion groups + close on navigate ---------- */
+(function () {
+  const nav = document.querySelector(".mobile-nav");
+  if (!nav) return;
+  nav.querySelectorAll(".mnav__toggle").forEach((b) => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    nav.querySelectorAll(".mnav__toggle").forEach((x) => { x.setAttribute("aria-expanded", "false"); document.getElementById(x.getAttribute("aria-controls")).hidden = true; });
+    if (!open) { b.setAttribute("aria-expanded", "true"); document.getElementById(b.getAttribute("aria-controls")).hidden = false; }
+  }));
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a || a.getAttribute("href") === "#") return;
+    const d = document.getElementById("menu-drawer"); d && d.classList.remove("is-open");
+    const s = document.querySelector(".scrim"); s && s.classList.remove("is-on");
+  });
 })();
 
 </script>
