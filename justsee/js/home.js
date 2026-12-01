@@ -19,13 +19,17 @@ JS_boot(function () {
   const copy = $('.hero-copy');
   const vid = $('.hero-video');
   const heroUpdate = () => {
-    const r = hero.getBoundingClientRect();
-    const total = hero.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
-    const enter = Math.min(1, 0.25 + p * 1.9); // visible from the start, fully centred by ~40%
-    const y = (1 - enter) * 38; // vh
-    copy.style.transform = `translate(-50%, calc(-50% + ${y}vh))`;
-    copy.style.opacity = Math.min(1, enter * 1.4).toFixed(3);
+    // progress through the pinned range, measured from the first pixel of scroll
+    const stage = copy.parentElement;
+    const total = hero.offsetHeight - stage.offsetHeight;
+    const p = Math.min(1, Math.max(0, (scrollY - hero.offsetTop + stage.offsetTop) / Math.max(1, total)));
+    // starts fully below the bottom edge of the video, rises into the centre by ~45% of the pinned scroll
+    const stageH = copy.parentElement.clientHeight;
+    const start = stageH / 2 + copy.offsetHeight / 2 + 40; // px: just outside the frame
+    const t = Math.min(1, p / 0.45);
+    const k = 1 - Math.pow(1 - t, 3); // ease-out
+    copy.style.transform = `translate(-50%, calc(-50% + ${((1 - k) * start).toFixed(1)}px))`;
+    copy.style.opacity = '1';
     vid.style.transform = `scale(${1 + p * 0.08})`;
   };
   window.addEventListener('scroll', heroUpdate, { passive: true });

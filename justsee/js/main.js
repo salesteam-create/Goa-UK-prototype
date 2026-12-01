@@ -82,8 +82,8 @@
       footer.className = 'footer';
       footer.innerHTML = `
       <div class="footer-top">
+        <a class="footer-logo" href="index.html">${logo('logo-xl')}</a>
         <div class="footer-brand">
-          <a href="index.html">${logo('logo-xl')}</a>
           <p>Justsee brings premium, unbreakable eyewear to Norway, blending timeless design, exceptional craftsmanship and modern innovation.</p>
         </div>
         <div class="footer-cols">
