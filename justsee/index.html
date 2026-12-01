@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Justsee Eyewear | Premium Unbreakable Sunglasses</title>
+  <meta name="description" content="Justsee Eyewear: premium, unbreakable sunglasses and sport glasses, delivered across Norway.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0b'/><text x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='19' fill='white' text-anchor='middle' font-style='italic'>js</text></svg>">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero: pinned video, title rises in on scroll -->
+    <section class="hero" aria-label="Justsee Eyewear Collection">
+      <div class="hero-stage">
+        <video class="hero-video" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" autoplay muted loop playsinline></video>
+        <div class="hero-copy">
+          <h1>Justsee<br>Eyewear Collection</h1>
+          <p>Built on clarity, comfort and personal style</p>
+          <a class="btn btn-light" href="#collection">Explore the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="false"></div>
+
+    <section class="intro" id="story">
+      <p class="reveal-text">Justsee brings premium, unbreakable eyewear to Norway, blending timeless design, exceptional craftsmanship, and modern innovation. <span>Focused on quality, comfort, and durability, every frame delivers stylish eyewear designed for everyday confidence.</span></p>
+      <a class="btn btn-dark" href="#sticky">Know more</a>
+    </section>
+
+    <section class="shelf" id="collection" data-shelf="sunglasses"></section>
+
+    <section class="countdown" aria-label="Pre-order countdown">
+      <div class="countdown-img"><img src="assets/brand/cat-male-sport.webp" alt="" loading="lazy"></div>
+      <div class="countdown-copy">
+        <div class="eyebrow">Countdown is on</div>
+        <h3>Grab them today!</h3>
+        <a class="btn btn-line-white" href="product.html?id=gi44-porto-cervo-fusion-olive">Pre-order now</a>
+      </div>
+      <div class="timer" aria-live="off">
+        <div><b data-t="d">43</b><small>Days</small></div>
+        <div><b data-t="h">09</b><small>Hours</small></div>
+        <div><b data-t="m">27</b><small>Minutes</small></div>
+        <div><b data-t="s">20</b><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <!-- Sticky media left, cards scroll right; Advanced Design then slides over -->
+    <div class="stack">
+      <section class="split pin" id="sticky">
+        <div class="split-left">
+          <div class="split-sticky">
+            <div class="split-media">
+              <video class="on" src="assets/video/lifestyle-street.mp4" poster="assets/video/lifestyle-street-poster.jpg" autoplay muted loop playsinline></video>
+              <img src="assets/brand/couple.webp" alt="" loading="lazy">
+              <video src="assets/video/lifestyle-flex.mp4" poster="assets/video/lifestyle-flex-poster.jpg" muted loop playsinline data-manual="1"></video>
+              <img src="assets/brand/cat-female-lifestyle.webp" alt="" loading="lazy">
+            </div>
+            <h3>Built for Clarity and Precision</h3>
+            <a class="btn btn-line" href="#" data-open-video>Know more</a>
+          </div>
+        </div>
+        <div class="split-right" data-split-cards></div>
+      </section>
+      <section class="advanced over" id="advanced"></section>
+    </div>
+
+    <section class="shelf" id="sport" data-shelf="sport"></section>
+
+    <section class="banner rv" aria-label="To see more">
+      <div class="banner-img"><img data-parallax="60" data-scale="1.12" src="assets/brand/female-sport-g40.webp" alt="Rider wearing Justsee sport glasses" loading="lazy"></div>
+      <div class="banner-copy">
+        <h2>To see the trail<span>before everyone else</span></h2>
+        <p>Inspired by speed, light and the outdoors, the Justsee sport range is engineered for precision, combining unbreakable high-performance lenses with meticulously crafted frames to deliver exceptional clarity when every moment matters.</p>
+        <a class="btn btn-dark" href="#sport">Know more</a>
+      </div>
+    </section>
+
+    <div class="marquee"></div>
+
+    <section class="reviews" id="reviews"></section>
+
+    <section class="clarity" id="tinted">
+      <h2 class="rv">Clarity in Every Moment</h2>
+      <div class="clarity-grid">
+        <div class="clarity-media"><video src="assets/video/sport-ride.mp4" poster="assets/video/sport-ride-poster.jpg" autoplay muted loop playsinline></video></div>
+        <div class="clarity-copy">
+          <div class="eyebrow">Find your vibe</div>
+          <h3>Explore Justsee<br>Eyewear Collection</h3>
+          <div class="tabs" role="tablist">
+            <button role="tab" data-tab="sunglasses">Sunglasses</button>
+            <button role="tab" data-tab="sport">Sport Glasses</button>
+            <button role="tab" data-tab="tinted" class="on">Tinted Lenses</button>
+          </div>
+          <div class="tab-cards"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
