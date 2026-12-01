@@ -244,11 +244,12 @@ body.lock { overflow: hidden; }
 
 /* ---------- Countdown ---------- */
 .countdown { position: relative; height: clamp(210px, 13.4vw, 258px); background: var(--navy); color: #fff; overflow: hidden; display: flex; align-items: center; }
-.countdown-img { position: absolute; top: 0; bottom: 0; left: 49%; width: 32%; }
-.countdown-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.countdown-img::before, .countdown-img::after { content: ''; position: absolute; top: 0; bottom: 0; width: 30%; z-index: 1; }
-.countdown-img::before { left: 0; background: linear-gradient(90deg, var(--navy), transparent); }
-.countdown-img::after { right: 0; background: linear-gradient(-90deg, var(--navy), transparent); }
+.countdown-img { position: absolute; top: 0; bottom: 0; left: 47%; width: 34%; overflow: hidden; container-type: size; }
+/* zoom so the lenses (approx. 62% across, 22% down the source photo) sit in the centre of the slot */
+.countdown-img img { position: absolute; left: 50%; top: 50%; width: max(135cqw, 160cqh); height: auto; max-width: none; transform: translate(-62%, -22%); }
+.countdown-img::before, .countdown-img::after { content: ''; position: absolute; top: 0; bottom: 0; width: 34%; z-index: 1; }
+.countdown-img::before { left: 0; background: linear-gradient(90deg, var(--navy), rgba(28,42,53,.55) 45%, transparent); }
+.countdown-img::after { right: 0; width: 42%; background: linear-gradient(-90deg, var(--navy) 4%, rgba(28,42,53,.6) 45%, transparent); }
 .countdown-copy { position: relative; z-index: 2; padding-left: clamp(16px, 12.5vw, 240px); }
 .eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
 .countdown-copy h3 { margin: 6px 0 16px; font: 500 clamp(26px, 2.1vw, 40px) var(--f-body); }
