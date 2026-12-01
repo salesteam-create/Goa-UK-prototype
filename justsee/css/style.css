@@ -210,10 +210,10 @@ body.lock { overflow: hidden; }
 .shelf-head { position: relative; text-align: center; padding-inline: var(--gutter); margin-bottom: 40px; }
 .shelf-head h2 { margin: 0; font: 400 clamp(24px, 1.6vw, 31px) var(--f-body); letter-spacing: -.01em; }
 .shelf-head p { margin: 6px 0 0; font-size: 14px; }
-.arrows { position: absolute; right: calc(var(--gutter) - 10px); top: 50%; transform: translateY(-50%); display: flex; gap: 10px; }
-.arrows button { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: var(--orange-soft); border-radius: 50%; transition: background .2s, color .2s, opacity .2s; }
+.arrows { position: absolute; right: calc(var(--gutter) - 14px); top: 50%; transform: translateY(-50%); display: flex; gap: 12px; }
+.arrows button { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; color: var(--orange-soft); border-radius: 50%; transition: background .2s, color .2s, opacity .2s; }
 .arrows button:hover:not(:disabled) { background: #fff1ea; color: var(--orange); }
-.arrows button:disabled { opacity: .35; cursor: default; }
+.arrows button:disabled { opacity: .45; cursor: default; }
 .track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
