@@ -24,3 +24,8 @@ FAQ accordions. Basket and wishlist persist in localStorage.
 
 ## Placeholders
 Logo (temporary wordmark), testimonial quotes, prices in £ (Gloryfy EUR figures), checkout.
+
+## Single-file version
+`python3 tools/build_single.py` writes `dist/justsee-single-file.html`: both pages, all images,
+videos, fonts, CSS and JS in one offline file (~11 MB). Product pages open via `#product=<id>`.
+Images are recompressed for the bundle only (products 1000px, lifestyle 1600px).
