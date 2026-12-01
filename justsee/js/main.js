@@ -82,25 +82,25 @@
       footer.className = 'footer';
       footer.innerHTML = `
       <div class="footer-top">
-        <a class="footer-logo" href="index.html">${logo('logo-xl')}</a>
         <div class="footer-brand">
-          <p>Justsee brings premium, unbreakable eyewear to Norway, blending timeless design, exceptional craftsmanship and modern innovation.</p>
+          <a class="footer-logo" href="index.html">${logo('logo-xl')}</a>
+          <p>Premium, unbreakable eyewear for Norway. Timeless design, exceptional craftsmanship and lenses built for every kind of light.</p>
+          <div class="socials">
+            <a href="#" data-toast="YouTube coming soon" aria-label="YouTube">${I.yt}</a>
+            <a href="#" data-toast="Instagram coming soon" aria-label="Instagram">${I.ig}</a>
+            <a href="#" data-toast="Facebook coming soon" aria-label="Facebook">${I.fb}</a>
+          </div>
         </div>
-        <div class="footer-cols">
-          <div><h4>Shop</h4><a href="index.html#sunglasses">Sunglasses</a><a href="index.html#sport">Sports Glasses</a><a href="index.html#tinted">Tinted Lenses</a></div>
-          <div><h4>Customer Service</h4><a href="product.html#faq">Help Center</a><a href="product.html#faq">Returns &amp; withdrawals</a></div>
-          <div><h4>About</h4><a href="index.html#story">About Justsee Eyewear</a></div>
-        </div>
+        <nav class="footer-cols" aria-label="Footer">
+          <div><h4>Shop</h4><a href="index.html#sunglasses">Sunglasses</a><a href="index.html#sport">Sport Glasses</a><a href="index.html#tinted">Tinted Lenses</a><a href="product.html?id=gi44-porto-cervo-fusion-olive">Limited Edition</a></div>
+          <div><h4>Customer Service</h4><a href="product.html#faq">Help Center</a><a href="product.html#faq">Shipping info</a><a href="product.html#faq">Returns &amp; withdrawals</a></div>
+          <div><h4>About</h4><a href="index.html#story">About Justsee Eyewear</a><a href="index.html#reviews">Reviews</a></div>
+        </nav>
       </div>
-      <div class="footer-mid">
-        <button class="btn btn-dark" data-toast="Cookie preferences saved">Cookie settings</button>
-        <div class="socials">
-          <a href="#" data-toast="YouTube coming soon" aria-label="YouTube">${I.yt}</a>
-          <a href="#" data-toast="Instagram coming soon" aria-label="Instagram">${I.ig}</a>
-          <a href="#" data-toast="Facebook coming soon" aria-label="Facebook">${I.fb}</a>
-        </div>
-      </div>
-      <div class="footer-bottom"><span>© Justsee eyewear 2026</span><span>Powered by Kilowott</span></div>`;
+      <div class="footer-bottom">
+        <span>© Justsee eyewear 2026</span>
+        <div class="footer-legal"><button data-toast="Cookie preferences saved">Cookie settings</button><span>Powered by Kilowott</span></div>
+      </div>`;
     }
 
     document.body.insertAdjacentHTML('beforeend', `
