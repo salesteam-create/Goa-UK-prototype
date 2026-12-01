@@ -40,7 +40,7 @@
   };
   window.JS_ICONS = I;
 
-  const logo = (cls = 'logo-sm') => `<span class="logo ${cls}" aria-label="Justsee Eyewear"><span>justsee</span><span>eyewear</span></span>`;
+  const logo = (cls = 'logo-sm') => `<img class="logo ${cls}" src="assets/logo.svg" width="965" height="325" alt="JustSee">`;
 
   /* ---------- Header / footer / overlays ---------- */
   function renderChrome() {

@@ -10,8 +10,10 @@
   --line: #e6e6e6;
   --card: #f1f1f1;
   --white: #fff;
-  --orange: #ff4d00;
-  --orange-soft: #ff8a5c;
+  --orange: #ff9d00;        /* brand primary, from the Justsee logo */
+  --orange-dark: #e88e00;
+  --orange-tint: #fff4e0;
+  --on-orange: #111;
   --navy: #1c2a35;
   --mist: #d4dde5;
   --gutter: clamp(16px, 6.25vw, 120px);
@@ -20,7 +22,6 @@
   --head-h: calc(var(--top-h) + var(--bar-h));
   --f-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-head: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
-  --f-logo: 'Unbounded', 'Plus Jakarta Sans', sans-serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
@@ -58,20 +59,14 @@ body.lock { overflow: hidden; }
 .btn-line:hover { background: var(--black); color: #fff; }
 .btn-line-white { border: 1.5px solid rgba(255,255,255,.85); color: #fff; }
 .btn-line-white:hover { background: #fff; color: var(--navy); }
-.btn-orange { background: var(--orange); color: #fff; }
-.btn-orange:hover { background: #e24400; }
+.btn-orange { background: var(--orange); color: var(--on-orange); }
+.btn-orange:hover { background: var(--orange-dark); }
 .btn-sm { height: 36px; padding: 0 26px; font-size: 11px; }
 
 /* ---------- Logo ---------- */
-.logo {
-  display: inline-flex; flex-direction: column; line-height: .74;
-  font-family: var(--f-logo); font-weight: 900; text-transform: lowercase;
-  letter-spacing: -.045em; transform: skewX(-14deg); color: var(--black);
-  position: relative;
-}
-.logo span:last-child { padding-left: .55em; }
-.logo-sm { font-size: 17px; }
-.logo-xl { font-size: clamp(64px, 7.4vw, 142px); }
+.logo { display: block; height: auto; }
+.logo-sm { width: 132px; }
+.logo-xl { width: clamp(260px, 30vw, 580px); }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 60; }
@@ -93,7 +88,7 @@ body.lock { overflow: hidden; }
 .icon-btn svg { width: 20px; height: 20px; }
 .badge {
   position: absolute; top: -7px; right: -9px; min-width: 17px; height: 17px; padding: 0 4px;
-  border-radius: 9px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700;
+  border-radius: 9px; background: var(--orange); color: var(--on-orange); font-size: 10px; font-weight: 700;
   display: none; align-items: center; justify-content: center;
 }
 .badge.on { display: inline-flex; }
@@ -211,8 +206,8 @@ body.lock { overflow: hidden; }
 .shelf-head h2 { margin: 0; font: 400 clamp(24px, 1.6vw, 31px) var(--f-body); letter-spacing: -.01em; }
 .shelf-head p { margin: 6px 0 0; font-size: 14px; }
 .arrows { position: absolute; right: calc(var(--gutter) - 14px); top: 50%; transform: translateY(-50%); display: flex; gap: 12px; }
-.arrows button { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; color: var(--orange-soft); border-radius: 50%; transition: background .2s, color .2s, opacity .2s; }
-.arrows button:hover:not(:disabled) { background: #fff1ea; color: var(--orange); }
+.arrows button { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; color: var(--orange); border-radius: 50%; transition: background .2s, color .2s, opacity .2s; }
+.arrows button:hover:not(:disabled) { background: var(--orange-tint); color: var(--orange-dark); }
 .arrows button:disabled { opacity: .45; cursor: default; }
 .track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 4); gap: 20px;
@@ -309,7 +304,7 @@ body.lock { overflow: hidden; }
 .review blockquote svg { width: 46px; height: 40px; display: block; margin-bottom: 14px; }
 .review cite { display: block; margin-top: 16px; font-style: normal; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
 .progress { margin: 42px clamp(16px, 3.9vw, 75px) 0 clamp(16px, 3.9vw, 75px); height: 3px; background: #ececec; border-radius: 3px; position: relative; }
-.progress i { position: absolute; top: 0; left: 0; height: 100%; background: #333; border-radius: 3px; width: 25%; }
+.progress i { position: absolute; top: 0; left: 0; height: 100%; background: var(--orange); border-radius: 3px; width: 25%; }
 
 /* ---------- Clarity / tabs ---------- */
 .clarity { padding: clamp(50px, 6vw, 110px) 0 clamp(80px, 8vw, 160px); }
@@ -456,7 +451,7 @@ body.lock { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .tools .hide-s { display: none; }
-  .logo-sm { font-size: 15px; }
+  .logo-sm { width: 110px; }
   .track { grid-auto-columns: 78%; }
   .pcard { padding: 18px 18px 22px; }
   .pcard-media { margin-inline: -18px; }
